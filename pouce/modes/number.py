@@ -20,9 +20,6 @@ if TYPE_CHECKING:
 
 
 class NumberMode(BaseMode):
-    label = "Finger Count"
-    description = "Count fingers on one or two hands."
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.multi_hand_counts: list[tuple[str, int]] = []

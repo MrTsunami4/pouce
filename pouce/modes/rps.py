@@ -23,12 +23,6 @@ class RockPaperScissorsMode(BaseMode):
     SCISSORS = "Scissors"
     UNKNOWN = "Unknown"
 
-    label = "Rock Paper Scissors"
-    description = (
-        "Play Rock Paper Scissors against the CPU! "
-        "Countdown starts when hand is detected."
-    )
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.landmarks: Sequence[Landmark] | None = None

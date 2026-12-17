@@ -22,11 +22,6 @@ if TYPE_CHECKING:
 
 
 class PaintMode(BaseMode):
-    label = "Air Painter"
-    description = (
-        "Pinch to draw. Hold all 5 fingers for half a second to clear the canvas."
-    )
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.landmarks: Sequence[Landmark] | None = None

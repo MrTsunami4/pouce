@@ -22,15 +22,6 @@ if TYPE_CHECKING:
 
 
 class BallMode(BaseMode):
-    label = "Energy Ball & Screenshot"
-    description = (
-        "Pinch thumb and index to create an energy ball. "
-        "A screenshot is saved when you pinch."
-    )
-    web_warning = (
-        "Screenshots are saved on the server running the app, not on your machine."
-    )
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.landmarks: Sequence[Landmark] | None = None

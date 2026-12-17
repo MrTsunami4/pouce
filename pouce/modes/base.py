@@ -12,11 +12,6 @@ if TYPE_CHECKING:
 
 
 class BaseMode(ABC):
-    label: str = ""
-    description: str = ""
-    web_enabled: bool = True
-    web_warning: str = ""
-
     def __init__(self, config: Config) -> None:
         self.config = config
 
