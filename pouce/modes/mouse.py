@@ -27,10 +27,6 @@ except Exception:
 
 
 class MouseMode(BaseMode):
-    label = "Virtual Mouse"
-    description = "Move hand to control cursor. Pinch to click. Two hands for drag."
-    web_enabled = False
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.landmarks: Sequence[Landmark] | None = None

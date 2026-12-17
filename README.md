@@ -72,14 +72,7 @@ uv run main.py --mode zoom
 uv run main.py --mode ball --camera-index 1 --model-path /path/to/hand_landmarker.task
 ```
 
-#### Web Version (Streamlit)
-```bash
-uv run streamlit run streamlit_app.py
-```
-
-Press **'q'** to quit the CLI application. For the web version, use the "Stop" button or close the browser tab.
-
-> **Note**: the web version executes on the server, not on your machine. Virtual Mouse is therefore disabled there (it would move the server's cursor), and screenshots taken in Energy Ball mode are saved to the server's filesystem.
+Press **'q'** to quit the application.
 
 ## 📁 Project Structure
 
@@ -88,10 +81,9 @@ Press **'q'** to quit the CLI application. For the web version, use the "Stop" b
 - `pouce/modes/` — one module per mode, the shared `BaseMode`, and the `MODES` registry (each mode declares its own label/description)
 - `pouce/app.py` — CLI entry point and the OpenCV/MediaPipe loop
 - `main.py` — thin CLI wrapper (`uv run main.py`)
-- `streamlit_app.py` — web version, built from the same `MODES` registry
 - `tests/` — unit tests for the gesture math and mode logic (no webcam required)
 
-Adding a new mode only requires creating a class in `pouce/modes/` and registering it in `MODES`; both the CLI and the web UI pick it up automatically.
+Adding a new mode only requires creating a class in `pouce/modes/` and registering it in `MODES`.
 
 ## 🧪 Development
 

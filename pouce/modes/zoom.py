@@ -16,9 +16,6 @@ if TYPE_CHECKING:
 
 
 class ZoomMode(BaseMode):
-    label = "Camera Zoom"
-    description = "Use two hands: spread apart to zoom in, pinch together to zoom out."
-
     def __init__(self, config: Config) -> None:
         super().__init__(config)
         self.hands: list[Sequence[Landmark]] = []
