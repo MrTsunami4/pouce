@@ -4,15 +4,8 @@ import mediapipe as mp
 import streamlit as st
 from streamlit_webrtc import RTCConfiguration, VideoTransformerBase, webrtc_streamer
 
-from main import (
-    BallMode,
-    Config,
-    MouseMode,
-    NumberMode,
-    PaintMode,
-    RockPaperScissorsMode,
-    ZoomMode,
-)
+from pouce.config import Config, ensure_model_exists
+from pouce.modes import MODES
 
 RTC_CONFIGURATION = RTCConfiguration(
     {"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]}
@@ -22,8 +15,8 @@ RTC_CONFIGURATION = RTCConfiguration(
 class VideoProcessor(VideoTransformerBase):
     def __init__(self, mode_name: str) -> None:
         self.config = Config()
-        self.mode_name = mode_name
-        self.mode = self._create_mode(mode_name)
+        ensure_model_exists(self.config)
+        self.mode = MODES[mode_name](self.config)
 
         options = mp.tasks.vision.HandLandmarkerOptions(
             base_options=mp.tasks.BaseOptions(model_asset_path=self.config.model_path),
@@ -31,17 +24,6 @@ class VideoProcessor(VideoTransformerBase):
             num_hands=self.mode.num_hands,
         )
         self.landmarker = mp.tasks.vision.HandLandmarker.create_from_options(options)
-
-    def _create_mode(self, mode_name: str):
-        modes = {
-            "ball": BallMode,
-            "number": NumberMode,
-            "paint": PaintMode,
-            "rps": RockPaperScissorsMode,
-            "mouse": MouseMode,
-            "zoom": ZoomMode,
-        }
-        return modes[mode_name](self.config)
 
     def transform(self, frame):
         img = frame.to_ndarray(format="bgr24")
@@ -57,7 +39,7 @@ class VideoProcessor(VideoTransformerBase):
         return av.VideoFrame.from_ndarray(img, format="bgr24")
 
 
-def main():
+def main() -> None:
     st.set_page_config(page_title="Pouce - Hand Gesture Control", layout="wide")
 
     st.title("Pouce")
@@ -66,28 +48,18 @@ def main():
     Choose a mode from the sidebar and start interacting!
     """)
 
-    mode_options = {
-        "Energy Ball & Screenshot": "ball",
-        "Finger Count": "number",
-        "Air Painter": "paint",
-        "Rock Paper Scissors": "rps",
-        "Virtual Mouse": "mouse",
-        "Camera Zoom": "zoom",
-    }
+    web_modes = {name: cls for name, cls in MODES.items() if cls.web_enabled}
+    mode_options = {cls.label: name for name, cls in web_modes.items()}
 
     st.sidebar.title("Settings")
     selected_mode_label = st.sidebar.selectbox("Select Mode", list(mode_options.keys()))
     mode_name = mode_options[selected_mode_label]
+    mode_class = MODES[mode_name]
 
-    descriptions = {
-        "ball": "Pinch thumb and index to create an energy ball. A screenshot is saved when you pinch.",
-        "number": "Count fingers on one or two hands.",
-        "paint": "Pinch to draw. Show all 5 fingers to clear the canvas.",
-        "rps": "Play Rock Paper Scissors against the CPU! Countdown starts when hand is detected.",
-        "mouse": "Move hand to control cursor. Pinch to click. Two hands for drag.",
-        "zoom": "Use two hands: spread apart to zoom in, pinch together to zoom out.",
-    }
-    st.info(descriptions[mode_name])
+    description = mode_class.description
+    if mode_class.web_warning:
+        description += f" ⚠️ {mode_class.web_warning}"
+    st.info(description)
 
     col1, col2, col3 = st.columns([1, 2, 1])
 
