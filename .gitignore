@@ -12,3 +12,7 @@ wheels/
 *.task
 screenshot_*
 *.pdf
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
